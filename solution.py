@@ -35,7 +35,7 @@ warnings.filterwarnings("ignore")
 # 1. LOAD & CLEAN
 
 def load_and_clean():
-    # --- Fear/Greed Index ---
+    # Fear/Greed Index 
     fg = pd.read_csv("fear_greed_index.csv", parse_dates=["date"])
     fg = fg[["date", "value", "classification"]].rename(
         columns={"value": "fg_value", "classification": "sentiment"}
@@ -195,26 +195,26 @@ def main():
 
     merged, fg, tr = load_and_clean()
 
-    # ── Sentiment-level performance ──
+    # Sentiment-level performance 
     sent_perf = sentiment_performance(merged)
     print("\n[1] SENTIMENT-LEVEL PERFORMANCE")
     print(sent_perf[["trade_count", "win_rate_pct", "mean_net_pnl", "median_net_pnl", "total_net_pnl"]])
 
-    # ── Statistical tests ──
+    # Statistical tests
     print("\n[2] STATISTICAL SIGNIFICANCE")
     stat_tests(merged)
 
-    # ── Contrarian analysis ──
+    #Contrarian analysis 
     contrarian = contrarian_analysis(merged)
     print("\n[3] CONTRARIAN SIGNAL (Buy vs Sell PnL by Sentiment)")
     print(contrarian)
 
-    # ── Top trader sentiment bias ──
+    # Top trader sentiment bias
     top_bias = top_trader_sentiment_bias(merged, top_n=5)
     print("\n[4] TOP 5 TRADERS — NET PnL BY SENTIMENT")
     print(top_bias)
 
-    # ── Key insights ──
+    # Key insights ──
     print("\n" + "=" * 60)
     print("  KEY INSIGHTS")
     print("=" * 60)
@@ -231,7 +231,5 @@ def main():
 
     
     
-
-
 if __name__ == "__main__":
     main()
